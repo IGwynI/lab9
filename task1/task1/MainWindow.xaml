@@ -1,0 +1,109 @@
+﻿<Window x:Class="task1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Работа с отрезком" Height="580" Width="520"
+        FontFamily="Segoe UI" FontSize="14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="100.48"/>
+                <RowDefinition Height="7.38"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       FontSize="20" FontWeight="Bold" Margin="0,0,0,15"><Run Text="📐"/><Run Text="  Отрезок на координатной оси"/></TextBlock>
+
+            <GroupBox Grid.Row="1" Header="Создать новый отрезок" Margin="0,0,0,10">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="Начало (X):" VerticalAlignment="Center" Width="100"/>
+                        <TextBox x:Name="tbX" Width="70" Margin="5,0,10,0"/>
+                        <TextBlock Text="Конец (Y):" VerticalAlignment="Center" Width="70"/>
+                        <TextBox x:Name="tbY" Width="70" Margin="5,0,10,0"/>
+                        <Button Content="Создать" Click="CreateSegment_Click" Width="80"
+                                ToolTip="Построить отрезок с заданными границами (X ≤ Y)"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lblSegmentState" FontWeight="Bold" Foreground="DarkGreen"
+                               Text="Отрезок не создан."/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Header="Основные операции" Margin="0,101,0,10" Grid.RowSpan="2">
+                <StackPanel Margin="10">
+                    <WrapPanel Margin="0,0,0,5">
+                        <Button Content="Длина отрезка" Click="OperatorNot_Click" Width="120" Margin="3"
+                                ToolTip="Вычислить длину отрезка (Y - X)"/>
+                        <Button Content="Сдвинуть на 1" Click="OperatorInc_Click" Width="120" Margin="3"
+                                ToolTip="Увеличить обе границы отрезка на 1"/>
+                        <Button Content="Сдвинуть на число" Width="120" Margin="3" Click="OperatorPlusLeft_Click"
+                                ToolTip="Сместить отрезок на заданное число вправо"/>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="Число для сдвига:" VerticalAlignment="Center" Width="120"/>
+                        <TextBox x:Name="tbD" Width="70" Margin="5,0,10,0"/>
+                        <TextBlock Text="(целое)" VerticalAlignment="Center" Foreground="Gray"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lblLengthResult" Margin="0,5,0,0" Foreground="DarkBlue"
+                               Text=""/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="3" Header="Проверка попадания числа в отрезок" Margin="0,0,0,10">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="Проверить число:" VerticalAlignment="Center" Width="120"/>
+                        <TextBox x:Name="tbCheckNumber" Width="70" Margin="5,0,10,0"/>
+                        <Button Content="Проверить" Click="Contains_Click" Width="90"
+                                ToolTip="Определить, лежит ли число между X и Y включительно"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lblContainsResult" FontWeight="Bold" Foreground="DarkRed"
+                               Text=""/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="4" Header="Преобразования" Margin="0,0,0,10">
+                <StackPanel Margin="10">
+                    <WrapPanel>
+                        <Button Content="Целая часть начала (X → int)" Click="CastInt_Click" Width="200" Margin="3"
+                                ToolTip="Явное преобразование в целое число: отбрасывается дробная часть координаты X"/>
+                        <Button Content="Конец как число (Y → double)" Click="CastDouble_Click" Width="200" Margin="3"
+                                ToolTip="Неявное преобразование: будет получено значение координаты Y"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="lblCastResult" Margin="0,5,0,0" Foreground="DarkBlue"
+                               Text=""/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="5" Header="Сравнение с целым числом" Margin="0,0,0,2">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="Целое число:" VerticalAlignment="Center" Width="100"/>
+                        <TextBox x:Name="tbCompareInt" Width="70" Margin="5,0,10,0"/>
+                        <Button Content="Число меньше отрезка?" Click="OperatorLess_Click" Width="180" Margin="3"
+                                ToolTip="Вернёт True, если число попадает внутрь [X, Y]"/>
+                        <Button Content="Число больше отрезка?" Click="OperatorGreater_Click" Width="180" Margin="3"
+                                ToolTip="Вернёт True, если число НЕ попадает в отрезок"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lblCompareResult" Foreground="DarkRed" FontWeight="Bold"
+                               Text=""/>
+                </StackPanel>
+            </GroupBox>
+
+            <Expander Grid.Row="7" Header="Журнал последних действий" IsExpanded="False" Margin="0,0,0,10">
+                <ScrollViewer MaxHeight="120">
+                    <TextBlock x:Name="OutputLog" TextWrapping="Wrap" FontSize="12"
+                               Foreground="Gray"/>
+                </ScrollViewer>
+            </Expander>
+        </Grid>
+    </ScrollViewer>
+</Window>
